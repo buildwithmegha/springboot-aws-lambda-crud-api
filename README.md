@@ -1,82 +1,267 @@
-# aws-lambda-example serverless API
-The aws-lambda-example project, created with [`aws-serverless-java-container`](https://github.com/aws/serverless-java-container).
+# 🚀 Spring Boot AWS Lambda CRUD API
 
-The starter project defines a simple `/ping` resource that can accept `GET` requests with its tests.
+A serverless REST API built using **Spring Boot 3**, **AWS Lambda**, and **Amazon API Gateway**.
 
-The project folder also includes a `template.yml` file. You can use this [SAM](https://github.com/awslabs/serverless-application-model) file to deploy the project to AWS Lambda and Amazon API Gateway or test in local with the [SAM CLI](https://github.com/awslabs/aws-sam-cli). 
+This project demonstrates how a traditional Spring Boot application can be deployed in a serverless architecture on AWS. The application exposes CRUD endpoints for managing course information and is integrated with AWS Lambda through API Gateway.
 
-## Pre-requisites
-* [AWS CLI](https://aws.amazon.com/cli/)
-* [SAM CLI](https://github.com/awslabs/aws-sam-cli)
-* [Gradle](https://gradle.org/) or [Maven](https://maven.apache.org/)
+---
 
-## Building the project
-You can use the SAM CLI to quickly build the project
-```bash
-$ mvn archetype:generate -DartifactId=aws-lambda-example -DarchetypeGroupId=com.amazonaws.serverless.archetypes -DarchetypeArtifactId=aws-serverless-jersey-archetype -DarchetypeVersion=2.1.5 -DgroupId=org.example -Dversion=1.0-SNAPSHOT -Dinteractive=false
-$ cd aws-lambda-example
-$ sam build
-Building resource 'AwsLambdaExampleFunction'
-Running JavaGradleWorkflow:GradleBuild
-Running JavaGradleWorkflow:CopyArtifacts
+# 📌 Project Overview
 
-Build Succeeded
+The application provides REST APIs to perform CRUD operations on course data.
 
-Built Artifacts  : .aws-sam/build
-Built Template   : .aws-sam/build/template.yaml
+### Features
 
-Commands you can use next
-=========================
-[*] Invoke Function: sam local invoke
-[*] Deploy: sam deploy --guided
+- Create Course
+- Get Course By ID
+- Get All Courses
+- Update Course
+- Delete Course
+- AWS Lambda Deployment
+- API Gateway Integration
+- CloudWatch Monitoring
+
+---
+
+# 🏗️ Architecture
+
+![Architecture Diagram](doc/architecture.png)
+
+## Request Flow
+
+```text
+Client (Postman / Browser)
+           │
+           ▼
+   Amazon API Gateway
+           │
+           ▼
+      AWS Lambda
+           │
+           ▼
+ Spring Boot Application
+           │
+           ▼
+ Controller → Service Layer
+           │
+           ▼
+      JSON Response
 ```
 
-## Testing locally with the SAM CLI
+---
 
-From the project root folder - where the `template.yml` file is located - start the API with the SAM CLI.
+# 🛠️ Technology Stack
 
-```bash
-$ sam local start-api
+| Technology | Purpose |
+|------------|----------|
+| Java 17 | Programming Language |
+| Spring Boot 3 | Backend Framework |
+| AWS Lambda | Serverless Compute |
+| Amazon API Gateway | API Exposure |
+| AWS CloudWatch | Logging & Monitoring |
+| Maven | Build Tool |
+| Postman | API Testing |
 
-...
-Mounting com.amazonaws.serverless.archetypes.StreamLambdaHandler::handleRequest (java11) at http://127.0.0.1:3000/{proxy+} [OPTIONS GET HEAD POST PUT DELETE PATCH]
-...
+---
+
+# 📂 Project Structure
+
+```text
+src
+├── main
+│   ├── java
+│   │   └── org.example
+│   │       ├── Application.java
+│   │       ├── StreamLambdaHandler.java
+│   │       ├── controller
+│   │       ├── dto
+│   │       └── service
+│   │
+│   └── resources
+│       └── application.properties
+│
+├── test
+│   └── java
+│       └── org.example
+│           └── StreamLambdaHandlerTest.java
+│
+doc
+├── architecture.png
+└── screenshots
+    ├── lambda-overview.png
+    ├── lambda-configuration.png
+    ├── api-gateway.png
+    ├── postman-get.png
+    ├── postman-post.png
+    └── cloudwatch.png
 ```
 
-Using a new shell, you can send a test ping request to your API:
+---
 
-```bash
-$ curl -s http://127.0.0.1:3000/ping | python -m json.tool
+# 🔗 API Endpoints
 
+## Get Course By ID
+
+```http
+GET /courses/103
+```
+
+### Sample Response
+
+```json
 {
-    "pong": "Hello, World!"
+  "id": "103",
+  "name": "hibernate",
+  "price": 200
 }
-``` 
-
-## Deploying to AWS
-To deploy the application in your AWS account, you can use the SAM CLI's guided deployment process and follow the instructions on the screen
-
-```
-$ sam deploy --guided
 ```
 
-Once the deployment is completed, the SAM CLI will print out the stack's outputs, including the new application URL. You can use `curl` or a web browser to make a call to the URL
+---
 
-```
-...
--------------------------------------------------------------------------------------------------------------
-OutputKey-Description                        OutputValue
--------------------------------------------------------------------------------------------------------------
-AwsLambdaExampleApi - URL for application            https://xxxxxxxxxx.execute-api.us-west-2.amazonaws.com/Prod/pets
--------------------------------------------------------------------------------------------------------------
+## Create Course
+
+```http
+POST /courses
 ```
 
-Copy the `OutputValue` into a browser or use curl to test your first request:
+### Sample Request
+
+```json
+{
+  "id": "104",
+  "name": "Spring Boot",
+  "price": 500
+}
+```
+
+---
+
+## Update Course
+
+```http
+PUT /courses/103
+```
+
+---
+
+## Delete Course
+
+```http
+DELETE /courses/103
+```
+
+---
+
+# ☁️ AWS Services Used
+
+## AWS Lambda
+
+- Hosted the Spring Boot application
+- Executed CRUD operations
+- Processed incoming API requests
+
+## Amazon API Gateway
+
+- Exposed REST endpoints
+- Integrated with AWS Lambda
+- Routed HTTP requests
+
+## AWS CloudWatch
+
+- Captured Lambda execution logs
+- Used for monitoring and debugging
+
+---
+
+# 📸 Deployment Evidence
+
+## Architecture Diagram
+
+![Architecture](doc/architecture.png)
+
+---
+
+## AWS Lambda Overview
+
+![Lambda Overview](doc/screenshots/lambda-overview.png)
+
+---
+
+## Lambda Configuration
+
+![Lambda Configuration](doc/screenshots/lambda-configuration.png)
+
+---
+
+## API Gateway Configuration
+
+![API Gateway](doc/screenshots/api-gateway.png)
+
+---
+
+## GET API Response
+
+![GET API Response](doc/screenshots/postman-get.png)
+
+---
+
+## POST API Response
+
+![POST API Response](doc/screenshots/postman-post.png)
+
+---
+
+## CloudWatch Logs
+
+![CloudWatch Logs](doc/screenshots/cloudwatch.png)
+
+---
+
+# ⚙️ Build Project
 
 ```bash
-$ curl -s https://xxxxxxx.execute-api.us-west-2.amazonaws.com/Prod/ping | python -m json.tool
-
-{
-    "pong": "Hello, World!"
-}
+mvn clean package
 ```
+
+Generated deployment artifact:
+
+```text
+target/aws-lambda-example-1.0-SNAPSHOT.zip
+```
+
+---
+
+# 🚀 Deployment Steps
+
+1. Build the Spring Boot application using Maven.
+2. Generate Lambda deployment ZIP package.
+3. Upload ZIP package to AWS Lambda.
+4. Configure Lambda Handler.
+5. Create API Gateway REST API.
+6. Integrate API Gateway with Lambda.
+7. Deploy API Gateway stage.
+8. Test APIs using Postman.
+9. Verify execution through CloudWatch Logs.
+
+---
+
+# 📈 Learning Outcomes
+
+- Serverless Architecture
+- AWS Lambda Deployment
+- API Gateway Integration
+- Spring Boot on AWS
+- REST API Development
+- CloudWatch Monitoring
+- Maven Packaging
+
+---
+
+# 🔮 Future Enhancements
+
+- DynamoDB Integration
+- Amazon RDS Integration
+- JWT Authentication
+- Docker Containerization
+- CI/CD using GitHub Actions
+- Terraform Infrastructure as Code
