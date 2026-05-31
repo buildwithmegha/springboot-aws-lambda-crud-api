@@ -1,0 +1,71 @@
+Maven
+
+target/
+dependency-reduced-pom.xml
+
+IntelliJ IDEA
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+Eclipse
+
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+
+VS Code
+
+.vscode/
+
+NetBeans
+
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+Build directories
+
+build/
+out/
+
+Logs
+
+*.log
+logs/
+
+Environment files
+
+.env
+.env.*
+application-local.properties
+
+OS files
+
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+Maven Wrapper
+
+!.mvn/wrapper/maven-wrapper.jar
+
+Generated artifacts
+
+*.jar
+*.war
+*.ear
+*.zip
+
+Keep documentation ZIPs if any
+
+!docs/**/*.zip
